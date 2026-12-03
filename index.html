@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101217">
+  <meta name="description" content="Elige una rutina de fuerza, cardio o movilidad, sigue el temporizador y registra tus sesiones.">
+  <title>RutinasTibetano — Entrena a tu ritmo</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+  <div id="toast" class="toast" role="status"></div>
+
+  <header class="topbar">
+    <div class="container topbar__inner">
+      <a href="#contenido" class="brand">
+        <span class="brand__mark" aria-hidden="true">❖</span>
+        RutinasTibetano
+      </a>
+      <nav aria-label="Navegación principal">
+        <a href="#rutinas">Rutinas</a>
+        <a href="#sesion">Temporizador</a>
+        <a href="#crear">Crear</a>
+        <a href="#historial">Historial</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenido" class="container" tabindex="-1">
+    <section class="hero" aria-labelledby="hero-title">
+      <img class="hero__photo" src="imagenes/fuerza.jpg" alt="" fetchpriority="high">
+      <div class="hero__body">
+        <p class="eyebrow">Fuerza · Cardio · Movilidad</p>
+        <h1 id="hero-title">Entrena<br>a tu <em>ritmo.</em></h1>
+        <p>Elige una rutina, sigue los bloques con el temporizador o arma tu propia secuencia.</p>
+        <div class="actions">
+          <a href="#rutinas" class="btn btn--primary">Explorar rutinas</a>
+          <a href="#crear" class="btn btn--secondary">Crear mi rutina</a>
+        </div>
+      </div>
+      <dl class="metrics">
+        <div><dt>Rutinas</dt><dd id="m-routines">8</dd></div>
+        <div><dt>Sesiones</dt><dd id="m-sessions">0</dd></div>
+        <div><dt>kcal aprox.</dt><dd id="m-kcal">0</dd></div>
+      </dl>
+    </section>
+
+    <section id="galeria" class="section" aria-labelledby="gallery-title">
+      <div class="section__head"><h2 id="gallery-title">Estilos de práctica</h2></div>
+      <div class="gallery">
+        <button type="button" class="gallery__tile" data-quick-cat="fuerza">
+          <img src="imagenes/fuerza.jpg" alt="">
+          <span>Fuerza</span>
+        </button>
+        <button type="button" class="gallery__tile" data-quick-cat="cardio">
+          <img src="imagenes/cardio.jpg" alt="">
+          <span>Cardio</span>
+        </button>
+        <button type="button" class="gallery__tile" data-quick-cat="movilidad">
+          <img src="imagenes/movilidad.jpg" alt="">
+          <span>Movilidad</span>
+        </button>
+        <button type="button" class="gallery__tile" data-quick-cat="calma">
+          <img src="imagenes/equilibrio.jpg" alt="">
+          <span>Equilibrio</span>
+        </button>
+      </div>
+    </section>
+
+    <section id="rutinas" class="section" aria-labelledby="routines-title" tabindex="-1">
+      <div class="section__head">
+        <h2 id="routines-title">Elige tu rutina</h2>
+        <p id="results-count" class="muted" role="status"></p>
+      </div>
+      <form id="filters" class="filters" aria-label="Filtros de rutinas">
+        <label>Buscar
+          <input id="search-box" type="search" placeholder="Rutina o ejercicio">
+        </label>
+        <label>Nivel
+          <select id="filter-level">
+            <option value="todos">Todos los niveles</option>
+            <option>Principiante</option>
+            <option>Intermedio</option>
+            <option>Avanzado</option>
+          </select>
+        </label>
+        <label>Equipo
+          <select id="filter-equip">
+            <option value="todos">Cualquier equipo</option>
+            <option>Sin equipo</option>
+            <option>Con equipo</option>
+          </select>
+        </label>
+        <label>Duración
+          <select id="filter-time">
+            <option value="todos">Cualquier duración</option>
+            <option value="corta">Hasta 10 min</option>
+            <option value="media">Más de 10 y hasta 15 min</option>
+            <option value="larga">Más de 15 min</option>
+          </select>
+        </label>
+      </form>
+      <div id="categories" class="categories" role="group" aria-label="Categorías">
+        <button type="button" data-cat="todas" aria-pressed="true">Todas</button>
+        <button type="button" data-cat="fuerza" aria-pressed="false">Fuerza</button>
+        <button type="button" data-cat="cardio" aria-pressed="false">Cardio</button>
+        <button type="button" data-cat="movilidad" aria-pressed="false">Movilidad</button>
+        <button type="button" data-cat="calma" aria-pressed="false">Equilibrio</button>
+        <button type="button" data-cat="favoritas" aria-pressed="false"><span aria-hidden="true">★</span> Favoritas</button>
+      </div>
+      <div id="routines-grid" class="routines-grid"></div>
+      <div id="routines-empty" class="empty" hidden>
+        <p id="empty-message"></p>
+        <button id="clear-filters" type="button" class="btn btn--secondary">Ver todas las rutinas</button>
+      </div>
+      <noscript><p class="empty">Activa JavaScript para explorar las rutinas y usar el temporizador.</p></noscript>
+    </section>
+
+    <section id="sesion" class="section timer" aria-labelledby="timer-title" tabindex="-1">
+      <div class="timer__info">
+        <h2 id="timer-title">Temporizador</h2>
+        <div role="status">
+          <p id="active-title" class="timer__routine"></p>
+          <p id="active-exercise" class="timer__exercise">Elige una rutina para empezar.</p>
+        </div>
+        <p id="active-note" class="muted" hidden></p>
+        <button id="active-guide" type="button" class="text-button" hidden>Ver guía del ejercicio</button>
+      </div>
+      <div class="timer__controls">
+        <div id="timer-clock" class="clock" role="timer" aria-label="Tiempo restante">00:00</div>
+        <progress id="timer-bar" max="1" value="0" aria-label="Progreso del bloque"></progress>
+        <div class="actions timer__actions">
+          <button id="t-start" type="button" class="btn btn--primary" disabled>Iniciar</button>
+          <button id="t-next" type="button" class="btn btn--secondary" disabled>Siguiente bloque</button>
+          <button id="t-reset" type="button" class="btn btn--secondary" disabled>Reiniciar rutina</button>
+        </div>
+        <button id="t-done" type="button" class="btn btn--primary" hidden>Registrar sesión</button>
+      </div>
+    </section>
+
+    <div class="section personal">
+      <section id="crear" class="panel" aria-labelledby="create-title">
+        <h2 id="create-title">Crea tu rutina</h2>
+        <form id="create-form" class="create-form">
+          <label>Nombre
+            <input id="c-title" type="text" maxlength="100" placeholder="Ej. Movilidad en la mañana" required>
+          </label>
+          <div class="create-form__details">
+            <label>Categoría
+              <select id="c-cat">
+                <option value="fuerza">Fuerza</option>
+                <option value="cardio">Cardio</option>
+                <option value="movilidad">Movilidad</option>
+                <option value="calma">Equilibrio</option>
+              </select>
+            </label>
+            <label>Nivel
+              <select id="c-level">
+                <option>Principiante</option>
+                <option>Intermedio</option>
+                <option>Avanzado</option>
+              </select>
+            </label>
+            <label>Equipo
+              <select id="c-equip">
+                <option>Sin equipo</option>
+                <option>Con equipo</option>
+              </select>
+            </label>
+          </div>
+          <label>Ejercicios
+            <textarea id="c-exercises" rows="4" placeholder="Sentadillas : 40&#10;Plancha : 30" aria-describedby="exercise-help create-error" required></textarea>
+            <span id="exercise-help" class="muted">Escribe uno por línea con el formato <code>Ejercicio : segundos</code> (1–3600 segundos).</span>
+          </label>
+          <p id="create-error" class="form-error" role="alert" hidden></p>
+          <button type="submit" class="btn btn--primary">Guardar rutina</button>
+        </form>
+      </section>
+
+      <section id="historial" class="panel" aria-labelledby="history-title" tabindex="-1">
+        <div class="panel__head">
+          <h2 id="history-title">Historial</h2>
+          <button id="h-clear" type="button" class="text-button" hidden>Borrar historial</button>
+        </div>
+        <p id="h-empty" class="muted">Tus sesiones aparecerán aquí cuando termines una rutina y la registres.</p>
+        <ul id="h-list" class="history"></ul>
+      </section>
+    </div>
+  </main>
+
+  <dialog id="guide-modal" class="modal" aria-labelledby="g-title">
+    <div class="modal__head">
+      <div>
+        <p id="g-sub" class="eyebrow">Guía de técnica</p>
+        <h2 id="g-title"></h2>
+      </div>
+      <form method="dialog"><button type="submit" class="icon-button" aria-label="Cerrar guía">×</button></form>
+    </div>
+    <p id="g-summary"></p>
+    <ol id="g-steps"></ol>
+  </dialog>
+
+  <dialog id="confirm-modal" class="modal" aria-labelledby="confirm-title" aria-describedby="confirm-message">
+    <h2 id="confirm-title"></h2>
+    <p id="confirm-message"></p>
+    <form method="dialog" class="actions">
+      <button type="submit" class="btn btn--secondary" value="cancel" autofocus>Cancelar</button>
+      <button id="confirm-action" type="submit" class="btn btn--primary" value="confirm"></button>
+    </form>
+  </dialog>
+
+  <template id="routine-card">
+    <article class="routine">
+      <div class="routine__visual">
+        <img alt="" loading="lazy" decoding="async">
+        <span class="routine__category"></span>
+        <button type="button" class="icon-button favorite" aria-pressed="false"><span aria-hidden="true">☆</span></button>
+      </div>
+      <div class="routine__body">
+        <p class="routine__meta"></p>
+        <h3></h3>
+        <p class="routine__duration"></p>
+        <ul class="routine__exercises"></ul>
+        <div class="actions routine__actions">
+          <button type="button" class="btn btn--primary routine__start">Iniciar rutina</button>
+          <button type="button" class="text-button routine__delete" hidden>Eliminar</button>
+        </div>
+      </div>
+    </article>
+  </template>
+
+  <footer class="container footer">
+    <a href="#contenido" class="brand"><span class="brand__mark" aria-hidden="true">❖</span> RutinasTibetano</a>
+    <p>Tus rutinas, favoritas y sesiones se guardan en este navegador.</p>
+  </footer>
+</body>
+</html>
